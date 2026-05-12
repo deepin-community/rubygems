@@ -1,3 +1,16 @@
+rubygems (3.3.15-2deepin1) unstable; urgency=medium
+
+  * Fix CVE-2025-27221: userinfo leakage in URI#join, URI#merge and URI#+
+    - Backport fix from upstream URI gem commit 3675494
+    - The methods URI#join, URI#merge, and URI#+ retained userinfo even after
+      the host is replaced, leading to credential leakage
+  * Fix CVE-2025-61594: URI Credential Leakage Bypass over CVE-2025-27221
+    - Backport fix from upstream URI gem commit 5cec76b
+    - A bypass exists for the fix to CVE-2025-27221 that can expose user
+      credentials when using the + operator to combine URIs
+
+ -- deepin-ci-robot <packages@deepin.org>  Wed, 13 May 2026 02:50:00 +0800
+
 rubygems (3.3.15-2deepin) unstable; urgency=medium
 
   * d/ruby-tests.skip: add more tests trying to access internet
